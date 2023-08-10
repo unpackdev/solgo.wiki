@@ -82,7 +82,8 @@ func main() {
 			        Name: "MyToken",
                                 // Ensure the name in the path matches the contract name. This is crucial!
 				Path: "MyToken.sol",
-				Content: `// SPDX-License-Identifier: MIT
+				Content: `
+        // SPDX-License-Identifier: MIT
 	pragma solidity ^0.8.0;
 	
 	import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
