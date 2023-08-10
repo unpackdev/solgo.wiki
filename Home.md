@@ -31,7 +31,7 @@ Once we are confident that the project is fully ready for production, this discl
    - [Installation](./Getting-Started)
    - [Usage](./Usage)
 4. [Documentation](#documentation) (under development)
-5. [Contributing](#contributing)
+5. [Contributing](./Contributing)
 6. [License](https://github.com/txpull/solgo/blob/main/LICENSE)
 
 Dive into each section to explore more about SolGo and its capabilities. Whether you're here to learn, contribute, or seek support, we hope this wiki serves as a valuable resource on your journey with SolGo.
