@@ -26,7 +26,7 @@ Harnessing the capabilities of Antlr and AntlrGo for grammar parsing, SolGo ensu
 3. [Getting Started](#getting-started)
    - [Installation](#installation)
    - [Usage](#usage)
-4. [Documentation](#documentation)
+4. [Documentation](#documentation) (under development)
 5. [Contributing](#contributing)
 6. [License](#license)
 7. [Acknowledgements](#acknowledgements)
