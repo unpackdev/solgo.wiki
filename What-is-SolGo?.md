@@ -8,17 +8,23 @@ The name "SolGo" is a fusion of "Solidity" and "Golang." It encapsulates the ess
 
 ### Core Functionality
 
-#### 1. **Parsing Solidity Code**: 
+#### 1. **Parsing Solidity Code**
 SolGo's primary function is to parse Solidity source code. It takes raw Solidity code as input and transforms it into a structured format, such as a parse tree or an Abstract Syntax Tree (AST). This structured representation is invaluable for developers looking to analyze or manipulate the code programmatically.
 
-#### 2. **Generating Intermediate Representations (IR)**: 
+#### 2. **Generating Intermediate Representations (IR)**
 Beyond basic parsing, SolGo can generate an Intermediate Representation (IR) of the Solidity code. IR provides a higher-level, language-agnostic view of the code, making it easier to understand and analyze.
 
-#### 3. **Decompiling Opcodes**: 
+#### 3. **ABI Generation**
+SolGo is equipped to parse contract definitions and generate the Application Binary Interface (ABI) for individual contracts or groups of contracts. The ABI is a critical component for interacting with smart contracts on the Ethereum blockchain, and SolGo ensures that this is generated accurately and efficiently.
+
+#### 4. **Decompiling Opcodes**
 For those interested in the lower-level workings of Ethereum smart contracts, SolGo offers opcode decompilation. This feature breaks down the bytecode of a contract into its constituent opcodes, providing insights into the contract's execution.
 
-#### 4. **Syntax Error Handling**: 
+#### 5. **Syntax Error Handling**
 SolGo is not just about successful parsing. It's also equipped to handle and report syntax errors in Solidity code, offering developers feedback on potential issues and areas of improvement.
+
+#### 6. **EIP (Ethereum Improvement Proposals) Registry**
+SolGo provides a structured representation of EIPs and Ethereum Request for Comments (ERCs). This feature allows developers to stay updated with the latest proposals and standards in the Ethereum ecosystem, ensuring that their smart contracts are compliant and optimized.
 
 ### Why Use SolGo?
 
