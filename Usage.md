@@ -29,12 +29,15 @@ ctx := context.Background()
 sources := solgo.Sources{
 	SourceUnits: []*solgo.SourceUnit{
 		{
-			Name: "MyToken",     // Ensure the name matches the contract name. This is crucial!
-			Path: "MyToken.sol", // Ensure the name in the path matches the contract name. This is crucial!
+                        // Ensure the name matches the contract name. This is crucial!
+			Name: "MyToken",
+                        // Ensure the name in the path matches the contract name. This is crucial!
+			Path: "MyToken.sol",
 			Content: `// SPDX-License-Identifier: MIT pragma solidity ^0.8.0; contract MyContract{}`,
 		},
 	},
-	EntrySourceUnitName:  "MyToken", // Ensure the name matches the entry contract name. This is crucial!
+        // Ensure the name matches the entry contract name. This is crucial!
+	EntrySourceUnitName:  "MyToken",
 }
 detector, err := NewDetectorFromSources(ctx, sources)
 if err != nil {
@@ -75,8 +78,10 @@ func main() {
 	sources := solgo.Sources{
 		SourceUnits: []*solgo.SourceUnit{
 			{
-				Name: "MyToken",     // Ensure the name matches the contract name. This is crucial!
-				Path: "MyToken.sol", // Ensure the path matches the contract name. This is crucial!
+                                // Ensure the name matches the contract name. This is crucial!
+			        Name: "MyToken",
+                                // Ensure the name in the path matches the contract name. This is crucial!
+				Path: "MyToken.sol",
 				Content: `// SPDX-License-Identifier: MIT
 	pragma solidity ^0.8.0;
 	
@@ -89,8 +94,10 @@ func main() {
 	}`,
 			},
 		},
-		EntrySourceUnitName:  "MyToken", // Ensure the name matches the base contract name. This is crucial!
-		MaskLocalSourcesPath: true, // Will not show in response full path to the zeppelin files.
+                // Ensure the name matches the base contract name. This is crucial!
+		EntrySourceUnitName:  "MyToken",
+                // Will not show in response full path to the zeppelin files.
+		MaskLocalSourcesPath: true,
 	}
 
 	ctx, cancel := context.WithCancel(context.Background())
