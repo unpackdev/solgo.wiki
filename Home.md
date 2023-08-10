@@ -28,7 +28,7 @@ Once we are confident that the project is fully ready for production, this discl
    - [Syntax Error Handling](#syntax-error-handling) (under development)
    - [EIP Registry](#eip-registry) (under development)
 3. [Getting Started](#getting-started)
-   - [Installation](#installation) (under development)
+   - [Installation](./Getting-Started)
    - [Usage](#usage) (under development)
 4. [Documentation](#documentation) (under development)
 5. [Contributing](#contributing)
