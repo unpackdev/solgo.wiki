@@ -26,6 +26,10 @@ SolGo is not just about successful parsing. It's also equipped to handle and rep
 #### 6. **EIP (Ethereum Improvement Proposals) Registry**
 SolGo provides a structured representation of EIPs and Ethereum Request for Comments (ERCs). This feature allows developers to stay updated with the latest proposals and standards in the Ethereum ecosystem, ensuring that their smart contracts are compliant and optimized.
 
+#### 7. Contract Dependency Injection
+
+SolGo automatically loads and integrates Solidity contracts from well-known libraries such as [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts). This is for now. Later on we will be adding more libraries. For us personally, this was a pain point to constantly copy and paste contracts while trying to traverse through contract code.
+
 ### Why Use SolGo?
 
 - **Efficiency**: Built with Golang, SolGo promises speed and performance, ensuring that large contracts are parsed in a fraction of the time.
