@@ -196,4 +196,22 @@ func main() {
 	)
 }
 
-```
+---
+
+🚀 **Congratulations!** You've just navigated the vast cosmos of SolGo's `detector`. Not a small piece of code that's for sure. You in for more?
+
+Remember, every great Solidity explorer started with a single line of code. Keep exploring, keep coding, and who knows? Maybe the next big thing in the blockchain universe will be your creation!
+
+Happy coding, and may your contracts always be bug-free! 👨‍🚀
+
+---
+
+### Dive Deeper into the SolGo Universe
+- [AST Generation](https://github.com/txpull/solgo/wiki/AST-Generation)
+- [IR Generation](https://github.com/txpull/solgo/wiki/IR-Generation)
+- [ABI Generation](https://github.com/txpull/solgo/wiki/ABI-Generation)
+- [Opcode Decompilation](https://github.com/txpull/solgo/wiki/Opcode-Decompilation)
+- [Syntax Error Handling](https://github.com/txpull/solgo/wiki/Syntax-Error-Handling)
+- [EIP Registry](https://github.com/txpull/solgo/wiki/EIP-Registry)
+
+---
