@@ -8,7 +8,7 @@ But why Golang? The answer is simple: efficiency and power. As the blockchain ec
 
 Whether you're a seasoned developer or a curious enthusiast, SolGo offers a suite of features that cater to a wide range of needs.
 
-## Features:
+## Features
 
 - [x] **Protocol Buffers:** Provides a structured format for data, enabling effective analysis and a common interface for other tools. Supported languages include Go, Javascript, and plans for Rust and Python in the future.
 - [x] **Abstract Syntax Tree (AST) Generation:** Constructs an AST for Solidity code, offering a detailed representation of the code's structure.
