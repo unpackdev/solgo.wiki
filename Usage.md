@@ -41,3 +41,151 @@ if err != nil {
     zap.L().Error("failure to construct detector", zap.Error(err))
     return
 }
+```
+
+### Example: Analyzing an ERC20 Token
+
+Let's say you have the source code for an ERC20 token and you want to analyze its functionalities using SolGo's `detector`. However, you do not have in your possession [openzeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts) contracts and you are lazy to search for them.
+
+To initialize the detector with the ERC20 source code, you can use the following structure:
+
+```go
+package main
+
+import (
+	"context"
+
+	"github.com/txpull/solgo"
+	"github.com/txpull/solgo/detector"
+	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
+)
+
+func main() {
+	// Logger setup
+	config := zap.NewDevelopmentConfig()
+	config.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
+	logger, err := config.Build()
+	if err != nil {
+		panic(err)
+	}
+	zap.ReplaceGlobals(logger)
+
+	// Define the Solidity source code for the MyToken contract
+	sources := solgo.Sources{
+		SourceUnits: []*solgo.SourceUnit{
+			{
+				Name: "MyToken",     // Ensure the name matches the contract name. This is crucial!
+				Path: "MyToken.sol", // Ensure the path matches the contract name. This is crucial!
+				Content: `// SPDX-License-Identifier: MIT
+	pragma solidity ^0.8.0;
+	
+	import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+	
+	contract MyToken is ERC20 {
+		constructor(uint256 initialSupply) ERC20("MyToken", "MTK") {
+			_mint(msg.sender, initialSupply);
+		}
+	}`,
+			},
+		},
+		EntrySourceUnitName:  "MyToken", // Ensure the name matches the base contract name. This is crucial!
+		MaskLocalSourcesPath: true, // Will not show in response full path to the zeppelin files.
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	// Initialize the detector with the provided Solidity source code
+	detector, err := detector.NewDetectorFromSources(ctx, sources)
+	if err != nil {
+		zap.L().Error("Failed to construct detector", zap.Error(err))
+		return
+	}
+
+	// Parse the provided sources and check for syntax errors
+	if errs := detector.Parse(); errs != nil {
+		for _, err := range errs {
+			zap.L().Error("Failed to parse sources", zap.Error(err))
+		}
+		return
+	}
+
+	// Build all components, e.g., ABIs
+	if err := detector.Build(); err != nil {
+		zap.L().Error("Failed to compile sources", zap.Error(err))
+		return
+	}
+
+	// Retrieve the IR instance
+	irBuilder := detector.GetIR()
+
+	// Retrieve the root IR node
+	irRoot := irBuilder.GetRoot()
+
+	// Print the number of discovered contracts
+	zap.L().Info(
+		"Number of discovered contracts",
+		zap.Int("count", int(irRoot.GetContractsCount())),
+	)
+
+	// Print the entry contract's name and internal ID
+	zap.L().Info(
+		"Entry Contract Name and Internal ID",
+		zap.String("name", irRoot.GetEntryName()),
+		zap.Int64("internal_id", irRoot.GetEntryId()),
+	)
+
+	// Print the license of the entry contract
+	zap.L().Info(
+		"Entry Contract License",
+		zap.String("license", irRoot.GetEntryContract().License),
+	)
+
+	// Print the discovered contract types for the entry contract
+	zap.L().Info(
+		"Discovered Contract Types",
+		zap.Any("types", irRoot.GetContractTypes()),
+	)
+
+	// Print potential EIPs discovered in the entry contract
+	for _, eip := range irRoot.GetEips() {
+		zap.L().Info(
+			"Discovered Potential EIPs",
+			zap.String("eip", eip.GetStandard().Name),
+			zap.Any("confidence_level", eip.GetConfidence().Confidence.String()),
+			zap.Any("confidence_points", eip.GetConfidence().ConfidencePoints),
+		)
+	}
+
+	// Print all functions discovered in the entry contract
+	var discoveredFunctions []string
+	for _, function := range irRoot.GetEntryContract().GetFunctions() {
+		discoveredFunctions = append(discoveredFunctions, function.Name)
+	}
+	zap.L().Info(
+		"Discovered Functions",
+		zap.Any("functions", discoveredFunctions),
+	)
+
+	// If no functions are discovered, display the constructor
+	zap.L().Info(
+		"Discovered Constructor Information",
+		zap.Any("constructor", irRoot.GetEntryContract().GetConstructor()),
+	)
+
+	// Print the ABI of the entry contract
+	contractAbi, err := detector.GetABI().ToJSON(
+		detector.GetABI().GetRoot().GetEntryContract(),
+	)
+	if err != nil {
+		zap.L().Error("Failed to convert ABI to ABIv2", zap.Error(err))
+		return
+	}
+	zap.L().Info(
+		"Discovered Contract ABI",
+		zap.String("abi", string(contractAbi)),
+	)
+}
+
+```
