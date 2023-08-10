@@ -22,7 +22,7 @@ Once we are confident that the project is fully ready for production, this discl
    - [What is SolGo?](https://github.com/txpull/solgo/wiki/What-is-SolGo%3F)
    - [Why Golang?](https://github.com/txpull/solgo/wiki/Why-Golang%3F)
 2. [Features](#features)
-   - [Protocol Buffers](#protocol-buffers)
+   - [Protocol Buffers](https://github.com/txpull/solgo/wiki/Protocol-Buffers)
    - [AST Generation](#ast-generation)
    - [IR Generation](#ir-generation)
    - [ABI Generation](#abi-generation)
