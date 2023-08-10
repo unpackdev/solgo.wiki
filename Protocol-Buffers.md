@@ -9,19 +9,9 @@
 3. **Backward and Forward Compatibility**: One of the standout features of Protocol Buffers is its ability to evolve without breaking deployed programs that are compiled against the "old" format.
 4. **Strongly Typed Data**: The data defined using Protocol Buffers is strongly typed, ensuring data integrity and reducing runtime errors.
 
-### Protocol Buffers in the Provided Repository
+### Protocol Buffers Structure
 
-The provided repository, [txpull/protos](https://github.com/txpull/protos), contains information about Protocol Buffers. While the main files in the repository include standard files like `go.mod`, `package.json`, and `README.md`, additional details and Protocol Buffer definitions might be nested within subdirectories or linked as submodules. The `README.md` file in the repository could also provide insights or documentation related to the Protocol Buffers used.
-
-### Integrating with SolGo
-
-Protocol Buffers are renowned for their ability to provide a structured representation of data, ensuring efficient sharing and transportation across different system components. In SolGo's context, this capability is essential when translating the intricate details of Solidity contracts into structured data.
-
-SolGo's core packages - AST, ABI, IR, and OpCode - are testament to its deep integration with Protocol Buffers. These packages are designed to allow developers to directly cast the generated builders into Protocol Buffer definitions. This seamless integration guarantees that the data structures, derived from Solidity source code, are not only precise but also optimized for both performance and cross-system compatibility.
-
-By harnessing the power of Protocol Buffers, SolGo effectively transforms the intricacies of Solidity into structured, manageable, and easily transportable data formats, amplifying the tool's adaptability and efficiency.
-
-#### Where can you find protocol buffer definitions?
+The provided repository, [txpull/protos](https://github.com/txpull/protos), contains information about Protocol Buffers. 
 
 - **Abstract Syntax Tree (AST)**: [View on GitHub](https://github.com/txpull/protos/tree/main/ast)
 - **Intermediate Representation (IR)**: [View on GitHub](https://github.com/txpull/protos/tree/main/ir)
