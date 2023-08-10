@@ -29,11 +29,8 @@ SolGo provides a structured representation of EIPs and Ethereum Request for Comm
 ### Why Use SolGo?
 
 - **Efficiency**: Built with Golang, SolGo promises speed and performance, ensuring that large contracts are parsed in a fraction of the time.
-  
 - **Precision**: With the integration of Antlr and AntlrGo for grammar parsing, SolGo guarantees accurate and detailed parsing results.
-  
-- **Flexibility**: Whether you're looking to generate an AST, IR, or decompile opcodes, SolGo offers a range of features to cater to diverse needs.
-  
+- **Flexibility**: Whether you're looking to generate an AST, IR, ABI, or decompile opcodes, SolGo offers a range of features to cater to diverse needs.
 - **Open Source**: SolGo embraces the ethos of the open-source community, inviting developers worldwide to contribute, enhance, and innovate.
 
 ### In Conclusion
