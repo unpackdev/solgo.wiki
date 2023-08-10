@@ -13,7 +13,7 @@ Harnessing the capabilities of Antlr and AntlrGo for grammar parsing, SolGo ensu
 **UNDER DEVELOPMENT...**
 
 1. [Introduction](#introduction)
-   - [What is SolGo?](/wiki/What-is-SolGo%3F)
+   - [What is SolGo?](https://github.com/txpull/solgo/wiki/What-is-SolGo%3F)
    - [Why Golang?](#why-golang)
 2. [Features](#features)
    - [Protocol Buffers](#protocol-buffers)
