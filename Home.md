@@ -16,22 +16,20 @@ Once we are confident that the project is fully ready for production, this discl
 
 ### Table of Contents
 
-**UNDER DEVELOPMENT...**
-
 1. [Introduction](#introduction)
    - [What is SolGo?](https://github.com/txpull/solgo/wiki/What-is-SolGo%3F)
    - [Why Golang?](https://github.com/txpull/solgo/wiki/Why-Golang%3F)
-2. [Features](#features)
+2. [Features](#features) 
    - [Protocol Buffers](https://github.com/txpull/solgo/wiki/Protocol-Buffers)
-   - [AST Generation](#ast-generation)
-   - [IR Generation](#ir-generation)
-   - [ABI Generation](#abi-generation)
-   - [Opcode Decompilation](#opcode-decompilation)
-   - [Syntax Error Handling](#syntax-error-handling)
-   - [EIP Registry](#eip-registry)
+   - [AST Generation](#ast-generation) (under development)
+   - [IR Generation](#ir-generation) (under development)
+   - [ABI Generation](#abi-generation) (under development)
+   - [Opcode Decompilation](#opcode-decompilation) (under development)
+   - [Syntax Error Handling](#syntax-error-handling) (under development)
+   - [EIP Registry](#eip-registry) (under development)
 3. [Getting Started](#getting-started)
-   - [Installation](#installation)
-   - [Usage](#usage)
+   - [Installation](#installation) (under development)
+   - [Usage](#usage) (under development)
 4. [Documentation](#documentation) (under development)
 5. [Contributing](#contributing)
 6. [License](https://github.com/txpull/solgo/blob/main/LICENSE)
