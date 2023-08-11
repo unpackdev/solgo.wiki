@@ -65,6 +65,11 @@ import (
 )
 
 func main() {
+        currentTick := time.Now()
+	defer func() {
+		zap.S().Infof("Total time taken: %v", time.Since(currentTick))
+	}()
+
 	// Logger setup
 	config := zap.NewDevelopmentConfig()
 	config.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
@@ -198,6 +203,8 @@ func main() {
 ```
 
 Response for the example above can be seen here: https://gist.github.com/0x19/5588da0a957e63db3c8a53f727ff7e17
+
+On my machine it took *122.373487ms* to discover 5 related contracts parse them and give back completed result.
 
 ---
 
