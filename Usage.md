@@ -197,6 +197,8 @@ func main() {
 }
 ```
 
+Response for the example above can be seen here: https://gist.github.com/0x19/5588da0a957e63db3c8a53f727ff7e17
+
 ---
 
 🚀 **Congratulations!** You've just navigated the vast cosmos of SolGo's `detector`. Not a small piece of code that's for sure. You in for more?
