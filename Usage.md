@@ -212,6 +212,6 @@ Happy coding, and may your contracts always be bug-free! 👨‍🚀
 - [IR Generation](https://github.com/txpull/solgo/wiki/IR-Generation)
 - [ABI Generation](https://github.com/txpull/solgo/wiki/ABI-Generation)
 - [Opcode Decompilation](https://github.com/txpull/solgo/wiki/Opcode-Decompilation)
-- [EIP Registry](https://github.com/txpull/solgo/wiki/EIP-Registry)
+- [EIP Registry](https://github.com/txpull/solgo/wiki/Ethereum-Improvement-Proposals)
 
 ---
