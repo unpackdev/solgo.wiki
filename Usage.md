@@ -16,7 +16,7 @@ It's equipped with:
 
 Each of these methods offers a unique functionality, allowing users to delve deep into the intricacies of Solidity source code. Whether you're looking to generate an AST, decompile opcodes, or select a specific version of the solc compiler, the `Detector` provides the necessary tools to achieve your goals.
 
-> **Note:** By executing `NewDetectorFromSources()`, the provided Solidity code will **NOT** be automatically be parsed. This ensures that the source code is ready for parsing when needed instead of at time of creation of new detector.
+> **Note:** By executing `NewDetectorFromSources()`, the provided Solidity code will **NOT** be automatically parsed. This ensures that the source code is ready for parsing when needed instead of at time of creation of new detector.
 
 ### Initializing a Detector
 
