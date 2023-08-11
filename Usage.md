@@ -33,7 +33,7 @@ sources := solgo.Sources{
 			Name: "MyToken",
                         // Ensure the name in the path matches the contract name. This is crucial!
 			Path: "MyToken.sol",
-			Content: `// SPDX-License-Identifier: MIT pragma solidity ^0.8.0; contract MyContract{}`,
+			Content: `// SPDX-License-Identifier: MIT pragma solidity ^0.8.0; contract MyToken{}`,
 		},
 	},
         // Ensure the name matches the entry contract name. This is crucial!
