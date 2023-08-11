@@ -2,9 +2,7 @@
 
 The detector package in SolGo serves as a utility structure that offers functionalities to detect and analyze Solidity source code. It's designed to encapsulate various components such as the context, sources, ABI builder, and solc compiler selector, providing a comprehensive toolset for Solidity analysis.
 
-### What is a Detector?
-
-A `Detector` is a structure in SolGo that provides a suite of methods to analyze Solidity source code. It's equipped with:
+It's equipped with:
 
 - **GetContext:** Context associated with the Detector.
 - **GetSources:** Solidity source files associated with the Detector.
