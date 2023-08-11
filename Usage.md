@@ -212,7 +212,6 @@ Happy coding, and may your contracts always be bug-free! 👨‍🚀
 - [IR Generation](https://github.com/txpull/solgo/wiki/IR-Generation)
 - [ABI Generation](https://github.com/txpull/solgo/wiki/ABI-Generation)
 - [Opcode Decompilation](https://github.com/txpull/solgo/wiki/Opcode-Decompilation)
-- [Syntax Error Handling](https://github.com/txpull/solgo/wiki/Syntax-Error-Handling)
 - [EIP Registry](https://github.com/txpull/solgo/wiki/EIP-Registry)
 
 ---
