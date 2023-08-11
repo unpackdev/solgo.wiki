@@ -210,7 +210,7 @@ Happy coding, and may your contracts always be bug-free! 👨‍🚀
 ### Dive Deeper into the SolGo Universe
 - [AST Generation](https://github.com/txpull/solgo/wiki/Abstract-Syntax-Tree)
 - [IR Generation](https://github.com/txpull/solgo/wiki/Intermediate-Representation)
-- [ABI Generation](https://github.com/txpull/solgo/wiki/ABI-Generation)
+- [ABI Generation](https://github.com/txpull/solgo/wiki/Application-Binary-Interface)
 - [Opcode Decompilation](https://github.com/txpull/solgo/wiki/EVM-Operational-Codes)
 - [EIP Registry](https://github.com/txpull/solgo/wiki/Ethereum-Improvement-Proposals)
 
