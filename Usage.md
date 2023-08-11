@@ -208,7 +208,7 @@ Happy coding, and may your contracts always be bug-free! 👨‍🚀
 ---
 
 ### Dive Deeper into the SolGo Universe
-- [AST Generation](https://github.com/txpull/solgo/wiki/AST-Generation)
+- [AST Generation](https://github.com/txpull/solgo/wiki/Abstract-Syntax-Tree)
 - [IR Generation](https://github.com/txpull/solgo/wiki/IR-Generation)
 - [ABI Generation](https://github.com/txpull/solgo/wiki/ABI-Generation)
 - [Opcode Decompilation](https://github.com/txpull/solgo/wiki/Opcode-Decompilation)
