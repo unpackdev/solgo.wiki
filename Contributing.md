@@ -13,7 +13,7 @@ First and foremost, thank you for considering contributing to SolGo! 🎉 Every 
 
 ## Code of Conduct
 
-By participating in this project, you are expected to uphold our [Code of Conduct](LINK_TO_CODE_OF_CONDUCT). Please ensure you read and understand it before contributing.
+By participating in this project, you are expected to uphold our [Code of Conduct](./Conduct). Please ensure you read and understand it before contributing.
 
 ## Getting Started
 
