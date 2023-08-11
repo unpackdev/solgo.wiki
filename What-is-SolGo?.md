@@ -1,6 +1,4 @@
-## What is SolGo?
-
-**SolGo** is a cutting-edge tool designed for developers, researchers, and blockchain enthusiasts who work with Solidity, the primary language for Ethereum smart contracts. At its core, SolGo is a parser, but it's much more than that. It's a bridge between the world of Solidity and structured data analysis, offering a suite of features that transform Solidity source code into various structured formats for in-depth examination and manipulation.
+**SolGo** is a tool designed for developers, researchers, and blockchain enthusiasts who work with Solidity, the primary language for Ethereum smart contracts. At its core, SolGo is a parser, but it's much more than that. It's a bridge between the world of Solidity and structured data analysis, offering a suite of features that transform Solidity source code into various structured formats for in-depth examination and manipulation.
 
 ### Origins
 
