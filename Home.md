@@ -24,7 +24,7 @@ Once we are confident that the project is fully ready for production, this discl
    - [AST Generation](#ast-generation) (under development)
    - [IR Generation](#ir-generation) (under development)
    - [ABI Generation](#abi-generation) (under development)
-   - [Opcode Decompilation](#opcode-decompilation) (under development)
+   - [EVM Operational Codes](https://github.com/txpull/solgo/wiki/EVM-Operational-Codes)
    - [EIP Registry](#eip-registry) (under development)
 3. [Getting Started](#getting-started)
    - [Installation](./Getting-Started)
