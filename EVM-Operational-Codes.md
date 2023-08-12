@@ -16,6 +16,8 @@ package main
 
 import (
 	"context"
+	"encoding/hex"
+	"fmt"
 	"time"
 
 	"github.com/txpull/solgo/opcode"
@@ -41,7 +43,11 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	bytecode := "0x6060604052341561000f57600080fd5b5b6101518061001f6000396000f30060606040"
+	bytecode, err := hex.DecodeString("6060604052341561000f57600080fd5b5b6101518061001f6000396000f30060606040")
+	if err != nil {
+		zap.S().Errorf("Error during decoding bytecode from hex: %v", err)
+		return
+	}
 
 	decompiler, err := opcode.NewDecompiler(ctx, []byte(bytecode))
 	if err != nil {
@@ -55,8 +61,7 @@ func main() {
 	}
 
 	// Print the decompiled instructions
-	zap.S().Infof("Decompiled Instructions: \n%s", decompiler.String())
-
+	fmt.Println(decompiler.String())
 }
 ```
 
@@ -66,35 +71,31 @@ func main() {
 The following is a sample output of the decompiled instructions:
 
 ```
-0x0000 ADDRESS // Get address of currently executing account.
-0x0001 PUSH25 36303630363034303532333431353631303030663537363030 // Push 25 bytes onto the stack.
-0x001b ADDRESS // Get address of currently executing account.
-0x001c CODESIZE // Get size of code running in current environment.
-0x001d ADDRESS // Get address of currently executing account.
-0x001e PUSH7 64356235623631 // Push 7 bytes onto the stack.
-0x0026 ADDRESS // Get address of currently executing account.
-0x0027 BALANCE // Get balance of the given account.
-0x0028 CALLDATALOAD // Get input data of current environment.
-0x0029 BALANCE // Get balance of the given account.
-0x002a CODESIZE // Get size of code running in current environment.
-0x002b ADDRESS // Get address of currently executing account.
-0x002c CALLDATASIZE // Get size of input data in current environment.
-0x002d BALANCE // Get balance of the given account.
-0x002e ADDRESS // Get address of currently executing account.
-0x002f ADDRESS // Get address of currently executing account.
-0x0030 BALANCE // Get balance of the given account.
-0x0031 PUSH7 36303030333936 // Push 7 bytes onto the stack.
-0x0039 ADDRESS // Get address of currently executing account.
-0x003a ADDRESS // Get address of currently executing account.
-0x003b ADDRESS // Get address of currently executing account.
-0x003c PUSH7 33303036303630 // Push 7 bytes onto the stack.
-0x0044 CALLDATASIZE // Get size of input data in current environment.
-0x0045 ADDRESS // Get address of currently executing account.
-0x0046 CALLVALUE // Get deposited value by the instruction/transaction responsible for this execution.
-0x0047 ADDRESS // Get address of currently executing account.
+0x0000 PUSH1 60 // Push 1 byte onto the stack.
+0x0002 PUSH1 40 // Push 1 byte onto the stack.
+0x0004 MSTORE // Save word to memory.
+0x0005 CALLVALUE // Get deposited value by the instruction/transaction responsible for this execution.
+0x0006 ISZERO // Checks if the top stack item is zero.
+0x0007 PUSH2 000f // Push 2 bytes onto the stack.
+0x000a JUMPI // Conditionally alter the program counter.
+0x000b PUSH1 00 // Push 1 byte onto the stack.
+0x000d DUP1 // Duplicates the 1st stack item.
+0x000e REVERT // Halt execution reverting state changes but returning data and remaining gas.
+0x000f JUMPDEST // Mark a valid destination for jumps.
+0x0010 JUMPDEST // Mark a valid destination for jumps.
+0x0011 PUSH2 0151 // Push 2 bytes onto the stack.
+0x0014 DUP1 // Duplicates the 1st stack item.
+0x0015 PUSH2 001f // Push 2 bytes onto the stack.
+0x0018 PUSH1 00 // Push 1 byte onto the stack.
+0x001a CODECOPY // Copy code running in current environment to memory.
+0x001b PUSH1 00 // Push 1 byte onto the stack.
+0x001d RETURN // Halt execution returning output data.
+0x001e STOP // Halts execution.
+0x001f PUSH1 60 // Push 1 byte onto the stack.
+0x0021 PUSH1 40 // Push 1 byte onto the stack.
 ```
 
-Total time took to render response is **117.233µs**!
+Total time took to render response is **50.691µs**!
 
 ### Future Developments
 
