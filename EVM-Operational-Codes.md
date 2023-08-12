@@ -6,8 +6,7 @@ The Ethereum Virtual Machine (EVM) is the runtime environment for executing smar
 
 In the pipeline for the `opcode` package are several exciting enhancements:
 
-- [ ] **Opcode Decompiler:** A tool to reverse the process, translating EVM bytecode back into a more human-readable format.
-- [ ] **Lexer:** This will provide tokenization capabilities, breaking down Solidity code or EVM bytecode into individual tokens for deeper analysis.
+- [ ] **Reverser:** A tool to reverse the process, translating EVM bytecode back into a more human-readable Solidity format.
 - [ ] **Symbolic Executor:** An advanced feature that will allow for the simulation of opcode execution without actual execution on the EVM, aiding in debugging and analysis.
 
 ## Usage
