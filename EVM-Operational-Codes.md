@@ -96,6 +96,7 @@ The following is a sample output of the decompiled instructions:
 ```
 
 Total time took to render response is **50.691µs**!
+For larger smart contracts including thousands of instructions it usually take up to **3-5 milliseconds** to process bytecode including printing to the stdout the entire instruction set.
 
 ### Future Developments
 
