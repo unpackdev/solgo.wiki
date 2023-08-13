@@ -29,7 +29,7 @@ Once we are confident that the project is fully ready for production, this discl
 3. [Getting Started](#getting-started)
    - [Installation](./Getting-Started)
    - [Usage](./Usage)
-4. [Documentation](#documentation) (under development)
+4. [Documentation](https://pkg.go.dev/github.com/txpull/solgo)
 5. [Contributing](./Contributing)
 6. [License](https://github.com/txpull/solgo/blob/main/LICENSE)
 
