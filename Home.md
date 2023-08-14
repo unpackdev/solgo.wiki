@@ -26,6 +26,7 @@ Once we are confident that the project is fully ready for production, this discl
    - [ABI Generation](#abi-generation) (under development)
    - [EVM Operational Codes](https://github.com/txpull/solgo/wiki/EVM-Operational-Codes)
    - [EIP Registry](#eip-registry) (under development)
+   - [Security Audits](#audits) (under development)
 3. [Getting Started](#getting-started)
    - [Installation](./Getting-Started)
    - [Usage](./Usage)
