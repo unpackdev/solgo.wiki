@@ -25,7 +25,6 @@ Each of these methods offers a unique functionality, allowing users to delve dee
 To create a new instance of `Detector`, you can use the `NewDetectorFromSources` function. This function initializes a new `Detector` instance using the provided sources, setting up the ABI builder and solc compiler selector.
 
 ```go
-ctx := context.Background()
 sources := &solgo.Sources{
 	SourceUnits: []*solgo.SourceUnit{
 		{
@@ -40,7 +39,7 @@ sources := &solgo.Sources{
 	EntrySourceUnitName:  "MyToken",
 }
 
-detector, err := NewDetectorFromSources(ctx, sources)
+detector, err := NewDetectorFromSources(context.Background(), sources)
 if err != nil {
     zap.L().Error("failure to construct detector", zap.Error(err))
     return
