@@ -28,6 +28,10 @@ SolGo provides a structured representation of EIPs and Ethereum Request for Comm
 
 SolGo automatically loads and integrates Solidity contracts from well-known libraries such as [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts). This is for now. Later on we will be adding more libraries. For us personally, this was a pain point to constantly copy and paste contracts while trying to traverse through contract code.
 
+#### 8. Smart Contract Vulnerability Detection
+
+SolGo is equipped with a vulnerability detection mechanism that scans Solidity contracts for known security vulnerabilities. By leveraging advanced analysis techniques, SolGo identifies potential threats in the code, enabling developers to address them proactively. This feature ensures that smart contracts deployed on the Ethereum blockchain are secure and resistant to common attack vectors. We are using [Slither](https://github.com/crytic/slither) help us do this.
+
 ### Why Use SolGo?
 
 - **Efficiency**: Built with Golang, SolGo promises speed and performance, ensuring that large contracts are parsed in a fraction of the time.
