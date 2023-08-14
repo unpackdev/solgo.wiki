@@ -26,7 +26,7 @@ To create a new instance of `Detector`, you can use the `NewDetectorFromSources`
 
 ```go
 ctx := context.Background()
-sources := solgo.Sources{
+sources := &solgo.Sources{
 	SourceUnits: []*solgo.SourceUnit{
 		{
                         // Ensure the name matches the contract name. This is crucial!
@@ -39,6 +39,7 @@ sources := solgo.Sources{
         // Ensure the name matches the entry contract name. This is crucial!
 	EntrySourceUnitName:  "MyToken",
 }
+
 detector, err := NewDetectorFromSources(ctx, sources)
 if err != nil {
     zap.L().Error("failure to construct detector", zap.Error(err))
@@ -80,7 +81,7 @@ func main() {
 	zap.ReplaceGlobals(logger)
 
 	// Define the Solidity source code for the MyToken contract
-	sources := solgo.Sources{
+	sources := &solgo.Sources{
 		SourceUnits: []*solgo.SourceUnit{
 			{
                                 // Ensure the name matches the contract name. This is crucial!
