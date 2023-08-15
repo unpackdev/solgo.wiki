@@ -49,7 +49,7 @@ As well, you have option to set following environment variable to disable switch
 export TEST_SOLGO_SOLC_SELECT_DISABLED="true"
 ```
 
-### Solc Select Tool 
+### 4. Solc Select Tool 
 
 This tool allows you to seamlessly switch between different versions of the Solidity compiler (`solc`). Ensure you have `solc-select` installed.
 
