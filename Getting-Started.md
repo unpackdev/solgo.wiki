@@ -10,6 +10,14 @@ Before you embark on your journey with SolGo, ensure you have the following:
 
 SolGo is built with Golang, so you'll need it installed on your machine. If you haven't already, follow the [official Go installation guide](https://golang.org/doc/install) to get started.
 
+### Submodules
+
+In order to access openzeppelin sources submodules needs to be checked out.
+
+```shell
+make submodules
+``` 
+
 ### Python Virtual Environment
 
 Some of SolGo's functionalities, especially those related to the `solc` package, require a Python virtual environment. If you don't have it set up, follow these steps:
