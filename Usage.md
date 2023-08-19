@@ -25,6 +25,26 @@ Each of these methods offers a unique functionality, allowing users to delve dee
 To create a new instance of `Detector`, you can use the `NewDetectorFromSources` function. This function initializes a new `Detector` instance using the provided sources, setting up the ABI builder and solc compiler selector.
 
 ```go
+config, err := solc.NewDefaultConfig()
+if err != nil {
+        zap.L().Error("Failed to construct solc config", zap.Error(err))
+	return
+}
+
+usr, err := user.Current()
+if err != nil {
+	zap.L().Error("Failed to get current user", zap.Error(err))
+	return
+}
+
+// Make sure that {HOME}/.solc/releases exists prior running this example.
+releasesPath := filepath.Join(usr.HomeDir, ".solc", "releases")
+if err = config.SetReleasesPath(releasesPath); err != nil {
+	zap.L().Error("Failed to set releases path", zap.Error(err))
+	return
+}
+
+
 sources := &solgo.Sources{
 	SourceUnits: []*solgo.SourceUnit{
 		{
@@ -39,7 +59,7 @@ sources := &solgo.Sources{
 	EntrySourceUnitName:  "MyToken",
 }
 
-detector, err := NewDetectorFromSources(context.Background(), sources)
+detector, err := NewDetectorFromSources(context.Background(), config, sources)
 if err != nil {
     zap.L().Error("failure to construct detector", zap.Error(err))
     return
@@ -57,7 +77,11 @@ package main
 
 import (
 	"context"
+	"os/user"
+	"path/filepath"
+	"time"
 
+	"github.com/0x19/solc-switch"
 	"github.com/txpull/solgo"
 	"github.com/txpull/solgo/detector"
 	"go.uber.org/zap"
@@ -65,15 +89,15 @@ import (
 )
 
 func main() {
-        currentTick := time.Now()
+	currentTick := time.Now()
 	defer func() {
 		zap.S().Infof("Total time taken: %v", time.Since(currentTick))
 	}()
 
 	// Logger setup
-	config := zap.NewDevelopmentConfig()
-	config.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
-	logger, err := config.Build()
+	zapConfig := zap.NewDevelopmentConfig()
+	zapConfig.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
+	logger, err := zapConfig.Build()
 	if err != nil {
 		panic(err)
 	}
@@ -83,9 +107,9 @@ func main() {
 	sources := &solgo.Sources{
 		SourceUnits: []*solgo.SourceUnit{
 			{
-                                // Ensure the name matches the contract name. This is crucial!
-			        Name: "MyToken",
-                                // Ensure the name in the path matches the contract name. This is crucial!
+				// Ensure the name matches the contract name. This is crucial!
+				Name: "MyToken",
+				// Ensure the name in the path matches the contract name. This is crucial!
 				Path: "MyToken.sol",
 				Content: `
         // SPDX-License-Identifier: MIT
@@ -100,17 +124,36 @@ func main() {
 	}`,
 			},
 		},
-                // Ensure the name matches the base contract name. This is crucial!
-		EntrySourceUnitName:  "MyToken",
-                // Will not show in response full path to the zeppelin files.
+		// Ensure the name matches the base contract name. This is crucial!
+		EntrySourceUnitName: "MyToken",
+		// Will not show in response full path to the zeppelin files.
 		MaskLocalSourcesPath: true,
+	}
+
+	config, err := solc.NewDefaultConfig()
+	if err != nil {
+		zap.L().Error("Failed to construct solc config", zap.Error(err))
+		return
+	}
+
+	usr, err := user.Current()
+	if err != nil {
+		zap.L().Error("Failed to get current user", zap.Error(err))
+		return
+	}
+
+	// Make sure that {HOME}/.solc/releases exists prior running this example.
+	releasesPath := filepath.Join(usr.HomeDir, ".solc", "releases")
+	if err = config.SetReleasesPath(releasesPath); err != nil {
+		zap.L().Error("Failed to set releases path", zap.Error(err))
+		return
 	}
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
 	// Initialize the detector with the provided Solidity source code
-	detector, err := detector.NewDetectorFromSources(ctx, sources)
+	detector, err := detector.NewDetectorFromSources(ctx, config, sources)
 	if err != nil {
 		zap.L().Error("Failed to construct detector", zap.Error(err))
 		return
