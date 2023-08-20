@@ -30,6 +30,14 @@ In order to access openzeppelin sources submodules needs to be checked out.
 make submodules
 ``` 
 
+### 3. Slither Tool
+
+In order to run audit and discover security vulnerabilities, you need to have [slither](https://github.com/crytic/slither) tool installed.
+
+```shell
+pip3 install slither-analyzer
+``` 
+
 ### Installation
 
 Integrating SolGo into your Go projects is a breeze. To import SolGo, use the following line in your Go program:
