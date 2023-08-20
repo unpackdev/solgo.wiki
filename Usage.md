@@ -20,6 +20,18 @@ Each of these methods offers a unique functionality, allowing users to delve dee
 
 > **Note:** By executing `NewDetectorFromSources()`, the provided Solidity code will **NOT** be automatically parsed. This ensures that the source code is ready for parsing when needed instead of at time of creation of new detector.
 
+### Setting Up Environment Variable
+
+Before you start, ensure you've set up the required environment variable for the GitHub personal access token:
+
+```bash
+export SOLC_SWITCH_GITHUB_TOKEN="{your_github_token_here}"
+```
+
+Replace **{your_github_token_here}** with your actual GitHub personal access token. If you don't have one, you can create it by following the instructions [here](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
+
+It is used to fetch the latest Solidity compiler releases from the official Solidity GitHub repository. If you don't set it up, you'll get an rate limit error quite quickly.
+
 ### Initializing a Detector
 
 To create a new instance of `Detector`, you can use the `NewDetectorFromSources` function. This function initializes a new `Detector` instance using the provided sources, setting up the ABI builder and solc compiler selector.
