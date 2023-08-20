@@ -37,6 +37,9 @@ It is used to fetch the latest Solidity compiler releases from the official Soli
 To create a new instance of `Detector`, you can use the `NewDetectorFromSources` function. This function initializes a new `Detector` instance using the provided sources, setting up the ABI builder and solc compiler selector.
 
 ```go
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
 config, err := solc.NewDefaultConfig()
 if err != nil {
         zap.L().Error("Failed to construct solc config", zap.Error(err))
@@ -56,6 +59,21 @@ if err = config.SetReleasesPath(releasesPath); err != nil {
 	return
 }
 
+compiler, err := solc.New(ctx, config)
+if err != nil {
+	zap.L().Error("Failed to construct solc compiler", zap.Error(err))
+	return
+}
+
+// Ensure to sync the solc releases prior to compiling or doing literally anything else
+// This is a blocking call and will take a while to complete if there are no sources.
+// It can be executed 4 times a day at most. Otherwise it won't allow you to sync and instead return
+// latest cache it has. This is to prevent abuse of GitHub API and to ensure that performance of solgo is not
+// affected as it. Best to place as a goroutine call and execute it few times a day in the background.
+if err := compiler.Sync(); err != nil {
+	zap.L().Error("Failed to sync solc releases", zap.Error(err))
+	return
+}
 
 sources := &solgo.Sources{
 	SourceUnits: []*solgo.SourceUnit{
@@ -71,7 +89,7 @@ sources := &solgo.Sources{
 	EntrySourceUnitName:  "MyToken",
 }
 
-detector, err := NewDetectorFromSources(context.Background(), config, sources)
+detector, err := NewDetectorFromSources(ctx, compiler, sources)
 if err != nil {
     zap.L().Error("failure to construct detector", zap.Error(err))
     return
