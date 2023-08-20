@@ -87,6 +87,7 @@ sources := &solgo.Sources{
 	},
         // Ensure the name matches the entry contract name. This is crucial!
 	EntrySourceUnitName:  "MyToken",
+        LocalSourcesPath:     utils.GetLocalSourcesPath(),
 }
 
 detector, err := NewDetectorFromSources(ctx, compiler, sources)
@@ -114,6 +115,7 @@ import (
 	"github.com/0x19/solc-switch"
 	"github.com/txpull/solgo"
 	"github.com/txpull/solgo/detector"
+        "github.com/txpull/solgo/utils"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -158,6 +160,8 @@ func main() {
 		EntrySourceUnitName: "MyToken",
 		// Will not show in response full path to the zeppelin files.
 		MaskLocalSourcesPath: true,
+                // Path where additional third party such as openzeppelin are
+                LocalSourcesPath:     utils.GetLocalSourcesPath(),
 	}
 
 	config, err := solc.NewDefaultConfig()
@@ -182,21 +186,26 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	// Initialize the detector with the provided Solidity source code
-	detector, err := detector.NewDetectorFromSources(ctx, config, sources)
+        compiler, err := solc.New(ctx, config)
 	if err != nil {
-		zap.L().Error("Failed to construct detector", zap.Error(err))
+		zap.L().Error("Failed to construct solc compiler", zap.Error(err))
 		return
 	}
 
 	// Ensure to sync the solc releases prior to compiling or doing literally anything else
 	// This is a blocking call and will take a while to complete if there are no sources.
 	// It can be executed 4 times a day at most. Otherwise it won't allow you to sync and instead return
-	// latest cache it has. This is to prevent abuse of GitHub API and to ensure that performance is not
-	// affected as it takes at least 1 second to complete even if there are no new releases.
-	// Best to place as a goroutine call and execute it few times a day in the background.
-	if err := detector.GetSolc().Sync(); err != nil {
+	// latest cache it has. This is to prevent abuse of GitHub API and to ensure that performance of solgo is not
+	// affected as it. Best to place as a goroutine call and execute it few times a day in the background.
+	if err := compiler.Sync(); err != nil {
 		zap.L().Error("Failed to sync solc releases", zap.Error(err))
+		return
+	}
+
+	// Initialize the detector with the provided Solidity source code
+	detector, err := detector.NewDetectorFromSources(ctx, compiler, sources)
+	if err != nil {
+		zap.L().Error("Failed to construct detector", zap.Error(err))
 		return
 	}
 
