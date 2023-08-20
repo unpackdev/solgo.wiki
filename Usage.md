@@ -159,6 +159,17 @@ func main() {
 		return
 	}
 
+	// Ensure to sync the solc releases prior to compiling or doing literally anything else
+	// This is a blocking call and will take a while to complete if there are no sources.
+	// It can be executed 4 times a day at most. Otherwise it won't allow you to sync and instead return
+	// latest cache it has. This is to prevent abuse of GitHub API and to ensure that performance is not
+	// affected as it takes at least 1 second to complete even if there are no new releases.
+	// Best to place as a goroutine call and execute it few times a day in the background.
+	if err := detector.GetSolc().Sync(); err != nil {
+		zap.L().Error("Failed to sync solc releases", zap.Error(err))
+		return
+	}
+
 	// Parse the provided sources and check for syntax errors
 	if errs := detector.Parse(); errs != nil {
 		for _, err := range errs {
