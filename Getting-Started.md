@@ -43,7 +43,7 @@ pip3 install slither-analyzer
 Integrating SolGo into your Go projects is a breeze. To import SolGo, use the following line in your Go program:
 
 ```go
-import "github.com/txpull/solgo"
+import "github.com/unpackdev/solgo"
 ```
 
 This will allow you to access all the functionalities that SolGo offers right within your Go environment.
