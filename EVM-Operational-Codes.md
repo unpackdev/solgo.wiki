@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/txpull/solgo/opcode"
+	"github.com/unpackdev/solgo/opcode"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
