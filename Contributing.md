@@ -43,7 +43,8 @@ We love receiving suggestions! If you have an idea for an enhancement or a new f
 
 ## Community
 
-Join our ... troll... for now...
+Discord: [Invite Link]:(https://discord.com/invite/PdHVbuTQRX)
+
 ---
 
 Thank you for being a part of the SolGo community and for contributing to its growth and improvement! 🚀
