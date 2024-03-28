@@ -113,9 +113,9 @@ import (
 	"time"
 
 	"github.com/0x19/solc-switch"
-	"github.com/txpull/solgo"
-	"github.com/txpull/solgo/detector"
-        "github.com/txpull/solgo/utils"
+	"github.com/unpackdev/solgo"
+	"github.com/unpackdev/solgo/detector"
+        "github.com/unpackdev/solgo/utils"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -310,10 +310,10 @@ Happy coding, and may your contracts always be bug-free! 👨‍🚀
 ---
 
 ### Dive Deeper into the SolGo Universe
-- [AST Generation](https://github.com/txpull/solgo/wiki/Abstract-Syntax-Tree)
-- [IR Generation](https://github.com/txpull/solgo/wiki/Intermediate-Representation)
-- [ABI Generation](https://github.com/txpull/solgo/wiki/Application-Binary-Interface)
-- [Opcode Decompilation](https://github.com/txpull/solgo/wiki/EVM-Operational-Codes)
-- [EIP Registry](https://github.com/txpull/solgo/wiki/Ethereum-Improvement-Proposals)
+- [AST Generation](https://github.com/unpackdev/solgo/wiki/Abstract-Syntax-Tree)
+- [IR Generation](https://github.com/unpackdev/solgo/wiki/Intermediate-Representation)
+- [ABI Generation](https://github.com/unpackdev/solgo/wiki/Application-Binary-Interface)
+- [Opcode Decompilation](https://github.com/unpackdev/solgo/wiki/EVM-Operational-Codes)
+- [EIP Registry](https://github.com/txpull/solgo/unpackdev/Ethereum-Improvement-Proposals)
 
 ---
