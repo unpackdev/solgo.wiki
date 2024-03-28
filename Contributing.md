@@ -43,7 +43,7 @@ We love receiving suggestions! If you have an idea for an enhancement or a new f
 
 ## Community
 
-Discord: [Invite Link]:(https://discord.com/invite/PdHVbuTQRX)
+Discord: [Invite Link](https://discord.com/invite/PdHVbuTQRX)
 
 ---
 
